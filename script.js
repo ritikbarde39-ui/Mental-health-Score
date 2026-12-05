@@ -9,7 +9,7 @@
    1. CONFIGURATION  ← change the backend address here (and only here)
    -------------------------------------------------------------------------- */
 const CONFIG = {
-  API_BASE_URL: "http://127.0.0.1:8000", // where your FastAPI server runs
+  API_BASE_URL: "https://mental-health-score-ad1k.onrender.com", // where your FastAPI server runs
   PREDICT_PATH: "/predict",              // POST endpoint
   REQUEST_TIMEOUT_MS: 20000              // give up after 20 seconds
 };
