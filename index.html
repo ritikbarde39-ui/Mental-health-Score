@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mental Health Score AI – an ML-based educational mental health score prediction tool." />
+  <meta name="theme-color" content="#0a0e27" />
+  <title>Mental Health Score AI</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f8cff'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Decorative animated background -->
+  <div class="bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="grid-overlay"></span>
+  </div>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Mental Health Score AI – home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 27s-9-5.6-9-12.2A5.3 5.3 0 0 1 16 11a5.3 5.3 0 0 1 9 3.8C25 21.4 16 27 16 27z"/>
+            <path d="M9 17h4l1.8-3.5 2.6 6 1.6-2.5H23"/>
+          </svg>
+        </span>
+        <span class="brand-text">Mental Health Score <b>AI</b></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#predict">Predict</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="status-pill" id="apiStatus" title="Backend connection status">
+          <i class="dot"></i><span id="apiStatusText">Checking API…</span>
+        </span>
+        <a href="#predict" class="btn btn-primary btn-sm nav-cta">Get Started</a>
+        <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero container" id="home">
+      <div class="hero-copy reveal">
+        <span class="eyebrow"><i class="spark"></i> Machine-learning powered · Educational prediction</span>
+        <h1>Predict your <span class="grad-text">Mental Health Score</span> from everyday habits</h1>
+        <p class="lead">
+          Mental Health Score AI uses a trained machine-learning model to estimate a score from your
+          social-media usage, sleep, study and lifestyle patterns — in seconds, right from your browser.
+        </p>
+        <div class="hero-cta">
+          <a href="#predict" class="btn btn-primary btn-lg">
+            Get Started
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#how" class="btn btn-ghost btn-lg">See how it works</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>12</strong><span>Input factors</span></li>
+          <li><strong>1</strong><span>Trained ML model</span></li>
+          <li><strong>&lt; 1s</strong><span>Typical response</span></li>
+        </ul>
+      </div>
+
+      <!-- Decorative hero visual (illustrative only — contains no real prediction) -->
+      <div class="hero-visual reveal" aria-hidden="true">
+        <div class="glass float-card">
+          <div class="fc-head"><span class="fc-dot"></span><span class="fc-dot"></span><span class="fc-dot"></span></div>
+          <div class="orbit">
+            <svg viewBox="0 0 200 200">
+              <defs>
+                <linearGradient id="heroGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#a855f7"/>
+                </linearGradient>
+              </defs>
+              <circle cx="100" cy="100" r="86" class="o-track"/>
+              <circle cx="100" cy="100" r="86" class="o-arc o-arc-1" stroke="url(#heroGrad)"/>
+              <circle cx="100" cy="100" r="64" class="o-track"/>
+              <circle cx="100" cy="100" r="64" class="o-arc o-arc-2" stroke="url(#heroGrad)"/>
+              <circle cx="100" cy="100" r="42" class="o-track"/>
+              <circle cx="100" cy="100" r="42" class="o-arc o-arc-3" stroke="url(#heroGrad)"/>
+            </svg>
+            <div class="orbit-core">AI</div>
+          </div>
+          <div class="fc-lines"><i></i><i></i><i></i></div>
+        </div>
+        <div class="glass chip chip-a"><span>📱</span> Usage</div>
+        <div class="glass chip chip-b"><span>😴</span> Sleep</div>
+        <div class="glass chip chip-c"><span>🏃</span> Activity</div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section container" id="features">
+      <div class="section-head reveal">
+        <span class="eyebrow">Features</span>
+        <h2>Everything you need, <span class="grad-text">nothing you don't</span></h2>
+        <p>A focused tool that connects a clean interface to a real trained model.</p>
+      </div>
+
+      <div class="cards">
+        <article class="glass card reveal">
+          <span class="icon-box">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.5"/></svg>
+          </span>
+          <h3>Real ML predictions</h3>
+          <p>Every score comes straight from your trained model through the FastAPI backend — never hardcoded or simulated.</p>
+        </article>
+        <article class="glass card reveal">
+          <span class="icon-box">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h4"/></svg>
+          </span>
+          <h3>Guided input form</h3>
+          <p>Twelve inputs grouped into five clear sections, with live validation that mirrors the backend rules exactly.</p>
+        </article>
+        <article class="glass card reveal">
+          <span class="icon-box">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+          </span>
+          <h3>Instant results</h3>
+          <p>A single request returns your predicted score, shown in an animated result card with a summary of your inputs.</p>
+        </article>
+        <article class="glass card reveal">
+          <span class="icon-box">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+          </span>
+          <h3>Fully responsive</h3>
+          <p>Designed for desktop, tablet and mobile with accessible labels, keyboard support and reduced-motion respect.</p>
+        </article>
+        <article class="glass card reveal">
+          <span class="icon-box">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <h3>Robust error handling</h3>
+          <p>Clear messages for invalid input, an unreachable backend, server errors and network problems.</p>
+        </article>
+        <article class="glass card reveal">
+          <span class="icon-box">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+          </span>
+          <h3>Honest by design</h3>
+          <p>No made-up diagnoses or risk labels. The score is shown as the model returns it, with a clear educational disclaimer.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section container" id="how">
+      <div class="section-head reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>From inputs to insight in <span class="grad-text">three steps</span></h2>
+      </div>
+      <ol class="steps">
+        <li class="glass step reveal">
+          <span class="step-num">01</span>
+          <h3>Enter your details</h3>
+          <p>Fill in personal, academic, digital usage, lifestyle and wellbeing information.</p>
+        </li>
+        <li class="glass step reveal">
+          <span class="step-num">02</span>
+          <h3>Model predicts</h3>
+          <p>Your inputs are sent securely to the FastAPI backend, where the trained pipeline runs the prediction.</p>
+        </li>
+        <li class="glass step reveal">
+          <span class="step-num">03</span>
+          <h3>See your score</h3>
+          <p>The predicted score appears in an animated result card alongside a summary of what you submitted.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ PREDICTION DASHBOARD ============ -->
+    <section class="section container" id="predict">
+      <div class="section-head reveal">
+        <span class="eyebrow">Prediction dashboard</span>
+        <h2>Make a <span class="grad-text">prediction</span></h2>
+        <p>All fields are required. Values must follow the ranges shown under each field.</p>
+      </div>
+
+      <!-- API-level alert (backend down, server error, etc.) -->
+      <div class="alert" id="apiAlert" role="alert" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+        <div>
+          <strong id="apiAlertTitle">Something went wrong</strong>
+          <p id="apiAlertMsg"></p>
+        </div>
+        <button type="button" class="alert-close" id="apiAlertClose" aria-label="Dismiss message">&times;</button>
+      </div>
+
+      <div class="dash-wrap">
+        <!-- ---------- FORM ---------- -->
+        <form id="predictForm" class="glass form-card" novalidate autocomplete="off">
+          <!-- 1. Personal -->
+          <fieldset class="group">
+            <legend><span class="g-num">1</span> Personal Information</legend>
+            <div class="grid grid-2">
+              <div class="field">
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age" inputmode="numeric" min="10" max="100" step="1" placeholder="e.g. 21" aria-describedby="age-hint age-err" required />
+                <small class="hint" id="age-hint">Whole number, 10 – 100</small>
+                <small class="err" id="age-err" role="alert"></small>
+              </div>
+              <div class="field">
+                <label for="gender">Gender</label>
+                <div class="select-wrap">
+                  <select id="gender" name="gender" aria-describedby="gender-err" required>
+                    <option value="" selected disabled>Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                  </select>
+                </div>
+                <small class="err" id="gender-err" role="alert"></small>
+              </div>
+              <div class="field field-full">
+                <label for="country">Country</label>
+                <div class="select-wrap">
+                  <select id="country" name="country" aria-describedby="country-err" required>
+                    <option value="" selected disabled>Select country</option>
+                    <option value="Other">Other</option>
+                    <option value="India">India</option>
+                    <option value="USA">USA</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Australia">Australia</option>
+                    <option value="UK">UK</option>
+                    <option value="Germany">Germany</option>
+                    <option value="Mexico">Mexico</option>
+                    <option value="Turkey">Turkey</option>
+                    <option value="France">France</option>
+                  </select>
+                </div>
+                <small class="err" id="country-err" role="alert"></small>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 2. Academic -->
+          <fieldset class="group">
+            <legend><span class="g-num">2</span> Academic Information</legend>
+            <div class="grid grid-2">
+              <div class="field">
+                <label for="academic_level">Academic Level</label>
+                <div class="select-wrap">
+                  <select id="academic_level" name="academic_level" aria-describedby="academic_level-err" required>
+                    <option value="" selected disabled>Select level</option>
+                    <option value="Undergraduate">Undergraduate</option>
+                    <option value="Graduate">Graduate</option>
+                    <option value="High School">High School</option>
+                  </select>
+                </div>
+                <small class="err" id="academic_level-err" role="alert"></small>
+              </div>
+              <div class="field">
+                <label for="study_hours">Study Hours <em>(per day)</em></label>
+                <input type="number" id="study_hours" name="study_hours" inputmode="decimal" min="0" max="24" step="any" placeholder="e.g. 4" aria-describedby="study_hours-hint study_hours-err" required />
+                <small class="hint" id="study_hours-hint">0 – 24 hours</small>
+                <small class="err" id="study_hours-err" role="alert"></small>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 3. Digital usage -->
+          <fieldset class="group">
+            <legend><span class="g-num">3</span> Digital Usage Information</legend>
+            <div class="grid grid-2">
+              <div class="field">
+                <label for="most_used_platform">Most Used Platform</label>
+                <div class="select-wrap">
+                  <select id="most_used_platform" name="most_used_platform" aria-describedby="most_used_platform-err" required>
+                    <option value="" selected disabled>Select platform</option>
+                    <option value="Facebook">Facebook</option>
+                    <option value="LinkedIn">LinkedIn</option>
+                    <option value="Instagram">Instagram</option>
+                    <option value="Snapchat">Snapchat</option>
+                    <option value="Twitter">Twitter</option>
+                    <option value="YouTube">YouTube</option>
+                    <option value="TikTok">TikTok</option>
+                    <option value="LINE">LINE</option>
+                    <option value="KakaoTalk">KakaoTalk</option>
+                    <option value="VKontakte">VKontakte</option>
+                    <option value="WhatsApp">WhatsApp</option>
+                    <option value="WeChat">WeChat</option>
+                  </select>
+                </div>
+                <small class="err" id="most_used_platform-err" role="alert"></small>
+              </div>
+              <div class="field">
+                <label for="purpose_of_use">Purpose of Use</label>
+                <div class="select-wrap">
+                  <select id="purpose_of_use" name="purpose_of_use" aria-describedby="purpose_of_use-err" required>
+                    <option value="" selected disabled>Select purpose</option>
+                    <option value="Networking">Networking</option>
+                    <option value="Education">Education</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="News">News</option>
+                  </select>
+                </div>
+                <small class="err" id="purpose_of_use-err" role="alert"></small>
+              </div>
+              <div class="field">
+                <label for="avg_daily_usage_hours">Average Daily Usage <em>(hours)</em></label>
+                <input type="number" id="avg_daily_usage_hours" name="avg_daily_usage_hours" inputmode="decimal" min="0" max="24" step="any" placeholder="e.g. 5.5" aria-describedby="avg_daily_usage_hours-hint avg_daily_usage_hours-err" required />
+                <small class="hint" id="avg_daily_usage_hours-hint">0 – 24 hours</small>
+                <small class="err" id="avg_daily_usage_hours-err" role="alert"></small>
+              </div>
+              <div class="field">
+                <label for="daily_unlocks">Daily Phone Unlocks</label>
+                <input type="number" id="daily_unlocks" name="daily_unlocks" inputmode="numeric" min="0" step="1" placeholder="e.g. 50" aria-describedby="daily_unlocks-hint daily_unlocks-err" required />
+                <small class="hint" id="daily_unlocks-hint">Whole number, 0 or more</small>
+                <small class="err" id="daily_unlocks-err" role="alert"></small>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 4. Lifestyle -->
+          <fieldset class="group">
+            <legend><span class="g-num">4</span> Lifestyle Information</legend>
+            <div class="grid grid-2">
+              <div class="field">
+                <label for="physical_activity_hours">Physical Activity <em>(hours / day)</em></label>
+                <input type="number" id="physical_activity_hours" name="physical_activity_hours" inputmode="decimal" min="0" max="24" step="any" placeholder="e.g. 1" aria-describedby="physical_activity_hours-hint physical_activity_hours-err" required />
+                <small class="hint" id="physical_activity_hours-hint">0 – 24 hours</small>
+                <small class="err" id="physical_activity_hours-err" role="alert"></small>
+              </div>
+              <div class="field">
+                <label for="sleep_hours_per_night">Sleep <em>(hours / night)</em></label>
+                <input type="number" id="sleep_hours_per_night" name="sleep_hours_per_night" inputmode="decimal" min="0" max="24" step="any" placeholder="e.g. 7" aria-describedby="sleep_hours_per_night-hint sleep_hours_per_night-err" required />
+                <small class="hint" id="sleep_hours_per_night-hint">0 – 24 hours</small>
+                <small class="err" id="sleep_hours_per_night-err" role="alert"></small>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 5. Wellbeing -->
+          <fieldset class="group">
+            <legend><span class="g-num">5</span> Mental Wellbeing Information</legend>
+            <div class="grid">
+              <div class="field">
+                <label for="stress_level">Stress Level</label>
+                <div class="select-wrap">
+                  <select id="stress_level" name="stress_level" aria-describedby="stress_level-err" required>
+                    <option value="" selected disabled>Select stress level</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                    <option value="Very High">Very High</option>
+                  </select>
+                </div>
+                <small class="err" id="stress_level-err" role="alert"></small>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+              <span class="btn-label">Predict Score</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+            <button type="reset" class="btn btn-ghost btn-lg" id="resetBtn">Reset Form</button>
+          </div>
+          <p class="form-note" id="formSummaryErr" role="alert" hidden></p>
+        </form>
+
+        <!-- ---------- SIDE PANEL ---------- -->
+        <aside class="side">
+          <div class="glass side-card">
+            <h3>Before you start</h3>
+            <ul class="tips">
+              <li>Use typical daily values for hours.</li>
+              <li>Pick the platform you use the most.</li>
+              <li>Country list matches the model's training groups; use “Other” if yours isn't listed.</li>
+            </ul>
+          </div>
+          <div class="glass side-card">
+            <h3>Form progress</h3>
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="progress">
+              <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <p class="progress-text"><span id="progressCount">0</span> of 12 fields completed</p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- ============ LOADING OVERLAY ============ -->
+      <div class="loading" id="loading" hidden aria-live="polite">
+        <div class="glass loading-card">
+          <div class="loader" aria-hidden="true"><i></i><i></i><i></i></div>
+          <strong>Analyzing your inputs…</strong>
+          <span>Running the machine-learning model</span>
+        </div>
+      </div>
+
+      <!-- ============ RESULTS ============ -->
+      <div class="results" id="results" hidden tabindex="-1" aria-labelledby="resultsTitle">
+        <div class="glass score-card">
+          <span class="eyebrow">Prediction result</span>
+          <h3 id="resultsTitle">Predicted Mental Health Score</h3>
+
+          <div class="gauge" aria-hidden="true">
+            <svg viewBox="0 0 240 240">
+              <defs>
+                <linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#4f8cff"/>
+                  <stop offset="1" stop-color="#a855f7"/>
+                </linearGradient>
+              </defs>
+              <circle cx="120" cy="120" r="104" class="g-track"/>
+              <circle cx="120" cy="120" r="104" class="g-arc g-arc-a" stroke="url(#gaugeGrad)"/>
+              <circle cx="120" cy="120" r="84" class="g-track g-track-thin"/>
+              <circle cx="120" cy="120" r="84" class="g-arc g-arc-b" stroke="url(#gaugeGrad)"/>
+            </svg>
+            <div class="gauge-center">
+              <span class="score-value" id="scoreValue">–</span>
+              <span class="score-label">model output</span>
+            </div>
+          </div>
+
+          <!-- Screen-reader friendly version of the score -->
+          <p class="sr-only" id="scoreSr" aria-live="polite"></p>
+
+          <p class="score-note">
+            This is the raw value returned by the model. No range, scale or clinical meaning is assumed.
+          </p>
+        </div>
+
+        <div class="glass summary-card">
+          <h3>Your submitted inputs</h3>
+          <dl class="summary" id="summaryList"></dl>
+          <div class="results-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="againBtn">Make Another Prediction</button>
+          </div>
+        </div>
+
+        <div class="disclaimer">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+          <p><strong>Disclaimer:</strong> This result is an ML-based, educational prediction and is <strong>not</strong> a medical diagnosis. It cannot replace advice from a qualified health professional. If you are worried about your mental health, please speak with a doctor or counsellor.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="#home" class="brand">
+          <span class="brand-mark">
+            <svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 27s-9-5.6-9-12.2A5.3 5.3 0 0 1 16 11a5.3 5.3 0 0 1 9 3.8C25 21.4 16 27 16 27z"/><path d="M9 17h4l1.8-3.5 2.6 6 1.6-2.5H23"/></svg>
+          </span>
+          <span class="brand-text">Mental Health Score <b>AI</b></span>
+        </a>
+        <p class="footer-desc">An educational machine-learning project. Not a medical device and not a diagnostic tool.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#predict">Predict</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; <span id="year"></span> Mental Health Score AI. Built with HTML, CSS &amp; JavaScript.</span>
+      <span>Predictions are for educational purposes only.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
